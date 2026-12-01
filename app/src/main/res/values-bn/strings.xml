@@ -1,0 +1,160 @@
+<resources>
+    <string name="app_name">NOVA TV</string>
+    <string name="tagline">সর্বজনীন লাইভ টিভি</string>
+    <string name="splash_subtitle">অনুমোদিত ফ্রি-টু-ওয়াচ লাইভ টেলিভিশন</string>
+
+    <!-- Authentication & Guest Mode -->
+    <string name="sign_in_google">Google দিয়ে সাইন ইন করুন</string>
+    <string name="continue_as_guest">অতিথি হিসেবে চালিয়ে যান</string>
+    <string name="guest_mode_label">অতিথি মোড</string>
+    <string name="signed_in_as">%1$s হিসেবে সাইন ইন করা</string>
+    <string name="sign_out">সাইন আউট</string>
+    <string name="auth_prompt_title">আপনার লাইভ টিভি অভিজ্ঞতা সিঙ্ক করুন</string>
+    <string name="auth_prompt_body">Cloud Firestore-এর মাধ্যমে পছন্দের চ্যানেল, দেখার ইতিহাস এবং সেটিংস সিঙ্ক করতে Google দিয়ে সাইন ইন করুন — অথবা অতিথি হিসেবে এখনই পাবলিক স্ট্রিম দেখুন।</string>
+    <string name="auth_cancelled_msg">সাইন-ইন বাতিল হয়েছে। আপনি আবার চেষ্টা করতে পারেন বা অতিথি হিসেবে চলতে পারেন।</string>
+    <string name="auth_error_msg">সাইন-ইন ব্যর্থ হয়েছে: %1$s</string>
+    <string name="sync_active_badge">ক্লাউড সিঙ্ক সক্রিয়</string>
+    <string name="guest_sync_notice">অতিথি হিসেবে ব্রাউজ করছেন। ক্লাউড সিঙ্কের জন্য সেটিংসে Google সাইন ইন করুন।</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">হোম</string>
+    <string name="nav_browse">এক্সপ্লোর</string>
+    <string name="nav_search">খুঁজুন</string>
+    <string name="nav_favorites">পছন্দ</string>
+    <string name="nav_settings">সেটিংস</string>
+
+    <!-- 15 Home Dashboard Sections -->
+    <string name="section_featured_live">বিশেষ সরাসরি টিভি</string>
+    <string name="section_continue_watching">দেখা চালিয়ে যান</string>
+    <string name="section_popular">জনপ্রিয় চ্যানেল</string>
+    <string name="section_bangladesh">বাংলাদেশ টিভি</string>
+    <string name="section_international">আন্তর্জাতিক টিভি</string>
+    <string name="section_sports">খেলাধুলা</string>
+    <string name="section_news">সংবাদ</string>
+    <string name="section_entertainment">বিনোদন</string>
+    <string name="section_movies">চলচ্চিত্র</string>
+    <string name="section_music">সঙ্গীত</string>
+    <string name="section_documentary">তথ্যচিত্র</string>
+    <string name="section_educational">শিক্ষামূলক টিভি</string>
+    <string name="section_religious_cultural">ধর্মীয় ও সাংস্কৃতিক টিভি</string>
+    <string name="section_recently_added">সাম্প্রতিক যুক্ত</string>
+    <string name="section_favorites">পছন্দের চ্যানেল</string>
+
+    <!-- Badges & Channel Metadata -->
+    <string name="badge_live">সরাসরি</string>
+    <string name="badge_hd">HD</string>
+    <string name="source_attribution_prefix">উৎস: %1$s</string>
+    <string name="verified_label">যাচাইকৃত</string>
+    <string name="country_label">দেশ</string>
+    <string name="language_label">ভাষা</string>
+    <string name="category_label">বিভাগ</string>
+    <string name="format_label">ফরম্যাট</string>
+    <string name="watch_now">সরাসরি দেখুন</string>
+    <string name="see_all">সব দেখুন</string>
+
+    <!-- Player Controls & States -->
+    <string name="player_play">চালান</string>
+    <string name="player_pause">বিরতি</string>
+    <string name="player_fullscreen">পূর্ণ স্ক্রিন</string>
+    <string name="player_exit_fullscreen">পূর্ণ স্ক্রিন বন্ধ</string>
+    <string name="player_mute">নিঃশব্দ</string>
+    <string name="player_unmute">শব্দ চালু</string>
+    <string name="player_volume">ভলিউম</string>
+    <string name="player_next_channel">পরবর্তী চ্যানেল</string>
+    <string name="player_prev_channel">পূর্ববর্তী চ্যানেল</string>
+    <string name="player_channel_list">চ্যানেল তালিকা</string>
+    <string name="player_quality">মান</string>
+    <string name="player_subtitles">সাবটাইটেল</string>
+    <string name="player_audio_tracks">অডিও</string>
+    <string name="player_retry">পুনরায় চেষ্টা</string>
+    <string name="player_favorite">পছন্দে যোগ করুন</string>
+    <string name="player_unfavorite">পছন্দ থেকে সরান</string>
+    <string name="player_pip">পিকচার-ইন-পিকচার</string>
+    <string name="player_auto_quality">স্বয়ংক্রিয় (Adaptive)</string>
+    <string name="player_subtitles_off">বন্ধ</string>
+    <string name="player_buffering">লাইভ স্ট্রিম বাফার হচ্ছে…</string>
+    <string name="player_network_online">অনলাইন</string>
+    <string name="player_network_offline">অফলাইন</string>
+    <string name="player_reconnecting">পুনঃসংযোগ হচ্ছে (চেষ্টা %1$d/%2$d)…</string>
+    <string name="player_stream_unavailable">স্ট্রিম অনুপলব্ধ</string>
+    <string name="player_unsupported_format">অসমর্থিত মিডিয়া ফরম্যাট</string>
+    <string name="player_playback_failed">প্লেব্যাক ব্যর্থ হয়েছে</string>
+    <string name="player_loading_channel">চ্যানেল লোড হচ্ছে…</string>
+    <string name="player_back">ফিরে যান</string>
+    <string name="no_tracks_available">এই স্ট্রিমের জন্য অতিরিক্ত ট্র্যাক নেই</string>
+
+    <!-- Channel Source Manager & M3U Import -->
+    <string name="import_m3u_title">বৈধ M3U / M3U8 প্লেলিস্ট ইমপোর্ট</string>
+    <string name="import_m3u_subtitle">আপনার বৈধভাবে সংগৃহীত পাবলিক M3U/M3U8 স্ট্রিম যোগ করুন। ডিফল্টভাবে HTTPS বাধ্যতামূলক।</string>
+    <string name="import_from_url">HTTPS URL থেকে</string>
+    <string name="import_from_file">M3U ফাইল বাছাই</string>
+    <string name="import_from_text">M3U টেক্সট পেস্ট</string>
+    <string name="m3u_url_hint">https://example.com/playlist.m3u8</string>
+    <string name="m3u_text_hint">#EXTM3U\n#EXTINF:-1 tvg-country="BD" group-title="News",Channel\nhttps://...</string>
+    <string name="import_button">যাচাই ও ইমপোর্ট করুন</string>
+    <string name="validating_streams">স্ট্রিম URL যাচাই হচ্ছে…</string>
+    <string name="import_success_count">%1$dটি বৈধ স্ট্রিম ইমপোর্ট হয়েছে</string>
+    <string name="import_invalid_playlist">অবৈধ প্লেলিস্ট বা কোনো নিরাপদ স্ট্রিম পাওয়া যায়নি</string>
+    <string name="import_https_only_notice">HTTPS-শুধুমাত্র যাচাইকরণ সক্রিয়। অনিরাপদ URL বাতিল করা হয়।</string>
+    <string name="allow_http_exception">অনুমোদিত HTTP স্ট্রিম ব্যতিক্রম অনুমোদন</string>
+    <string name="clear_imported_channels">ইমপোর্ট করা চ্যানেল মুছুন</string>
+
+    <!-- Search & Discovery -->
+    <string name="search_hint">চ্যানেল, দেশ বা বিভাগ খুঁজুন…</string>
+    <string name="search_filter_all">সব</string>
+    <string name="search_filter_favorites">পছন্দ</string>
+    <string name="search_filter_country">দেশ</string>
+    <string name="search_filter_language">ভাষা</string>
+    <string name="search_filter_category">বিভাগ</string>
+    <string name="search_recent">সাম্প্রতিক অনুসন্ধান</string>
+    <string name="search_suggestions">প্রস্তাবিত ফিল্টার</string>
+    <string name="search_clear">অনুসন্ধান মুছুন</string>
+    <string name="search_empty_title">কোনো চ্যানেল পাওয়া যায়নি</string>
+    <string name="search_empty_body">অন্য চ্যানেলের নাম, দেশ বা ভাষা দিয়ে খুঁজুন অথবা বৈধ M3U প্লেলিস্ট ইমপোর্ট করুন।</string>
+    <string name="sort_az">ক–হ / A–Z</string>
+    <string name="all_countries">সব দেশ</string>
+    <string name="all_languages">সব ভাষা</string>
+    <string name="all_categories">সব বিভাগ</string>
+
+    <!-- Error & Empty States -->
+    <string name="error_no_internet_title">ইন্টারনেট সংযোগ নেই</string>
+    <string name="error_no_internet_body">লাইভ স্ট্রিম ও Cloud Firestore আপডেট লোড করতে Wi-Fi বা মোবাইল ডেটা চালু করুন।</string>
+    <string name="error_empty_directory_title">কোনো চ্যানেল নেই</string>
+    <string name="error_empty_directory_body">এই বিভাগে এখনো সক্রিয় চ্যানেল নেই। অন্য বিভাগ দেখুন বা বৈধ M3U প্লেলিস্ট ইমপোর্ট করুন।</string>
+    <string name="error_firebase_title">ক্লাউড সিঙ্ক অনুপলব্ধ</string>
+    <string name="error_firebase_body">Cloud Firestore-এ সংযোগ করা যায়নি। যাচাইকৃত ক্যাশড স্ট্রিম দেখানো হচ্ছে।</string>
+    <string name="error_unauthorized_stream_title">অনিরাপদ স্ট্রিম অবরুদ্ধ</string>
+    <string name="error_unauthorized_stream_body">এই URL-এ অনুমোদিত নয় এমন প্রোটোকল থাকায় NOVA TV নিরাপত্তা নীতি অনুযায়ী অবরুদ্ধ করা হয়েছে।</string>
+    <string name="empty_favorites_title">পছন্দের কোনো চ্যানেল নেই</string>
+    <string name="empty_favorites_body">সংরক্ষণ করতে যেকোনো চ্যানেল কার্ড বা প্লেয়ারের হার্ট আইকনে ট্যাপ করুন।</string>
+    <string name="empty_history_title">দেখার কোনো ইতিহাস নেই</string>
+    <string name="empty_history_body">আপনি যে চ্যানেলগুলো দেখবেন সেগুলো দ্রুত পুনরায় চালানোর জন্য এখানে থাকবে।</string>
+    <string name="action_retry">আবার চেষ্টা</string>
+    <string name="action_browse_all">সব দেখুন</string>
+    <string name="action_import_playlist">M3U ইমপোর্ট</string>
+    <string name="action_dismiss">বন্ধ করুন</string>
+
+    <!-- Settings, Privacy & About -->
+    <string name="settings_account">অ্যাকাউন্ট ও সিঙ্ক</string>
+    <string name="settings_appearance">থিম ও চেহারা</string>
+    <string name="theme_dark">ডার্ক</string>
+    <string name="theme_light">লাইট</string>
+    <string name="theme_system">সিস্টেম ডিফল্ট</string>
+    <string name="settings_language">ভাষা</string>
+    <string name="lang_english">English</string>
+    <string name="lang_bengali">বাংলা (Bengali)</string>
+    <string name="settings_playback">প্লেব্যাক ও নিরাপত্তা</string>
+    <string name="pref_autoplay">চ্যানেল খুললে স্বয়ংক্রিয়ভাবে চালান</string>
+    <string name="pref_https_only">কঠোর HTTPS-শুধুমাত্র স্ট্রিম</string>
+    <string name="pref_https_only_desc">স্পষ্ট অনুমতি ছাড়া নন-HTTPS স্ট্রিম URL বাতিল করুন</string>
+    <string name="settings_data">স্টোরেজ ও ইতিহাস</string>
+    <string name="clear_history">দেখার ইতিহাস মুছুন</string>
+    <string name="history_cleared">দেখার ইতিহাস মুছে ফেলা হয়েছে</string>
+    <string name="clear_recent_searches">সাম্প্রতিক অনুসন্ধান মুছুন</string>
+    <string name="settings_legal_about">গোপনীয়তা ও তথ্য</string>
+    <string name="privacy_info_title">গোপনীয়তা তথ্য</string>
+    <string name="privacy_info_body">NOVA TV আপনার পছন্দের তালিকা, দেখার ইতিহাস এবং সেটিংস ডিভাইসে এবং Google দিয়ে সাইন ইন করলে আপনার ব্যক্তিগত Cloud Firestore অ্যাকাউন্টে সংরক্ষণ করে।</string>
+    <string name="about_nova_title">NOVA TV সম্পর্কে</string>
+    <string name="about_nova_body">NOVA TV হলো AndroidX Media3 ExoPlayer দ্বারা চালিত একটি সর্বজনীন ফ্রি-টু-ওয়াচ লাইভ টিভি স্ট্রিমিং প্ল্যাটফর্ম। এটি শুধুমাত্র অনুমোদিত পাবলিক স্ট্রিম এবং ব্যবহারকারীর বৈধ M3U/M3U8 প্লেলিস্ট চালায়।</string>
+    <string name="legal_disclaimer">NOVA TV শুধুমাত্র অনুমোদিত ফ্রি পাবলিক স্ট্রিম ও বৈধ প্লেলিস্ট সমর্থন করে।</string>
+</resources>

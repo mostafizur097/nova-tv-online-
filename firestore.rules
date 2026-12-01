@@ -1,0 +1,350 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidFormat(fmt) {
+      return fmt in ['HLS', 'DASH', 'MP4', 'MPEG_TS', 'UNKNOWN'];
+    }
+
+    // --- Validation Helpers ---
+    function isValidChannel(data) {
+      return data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+             (!('logoUrl' in data) || (data.logoUrl is string && data.logoUrl.size() <= 500)) &&
+             data.country is string && data.country.size() >= 1 && data.country.size() <= 80 &&
+             data.language is string && data.language.size() >= 1 && data.language.size() <= 60 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+             data.streamUrl is string && data.streamUrl.size() >= 8 && data.streamUrl.size() <= 1000 &&
+             isValidFormat(data.streamFormat) &&
+             data.sourceName is string && data.sourceName.size() >= 1 && data.sourceName.size() <= 100 &&
+             (!('sourceAttribution' in data) || (data.sourceAttribution is string && data.sourceAttribution.size() <= 240)) &&
+             data.active is bool &&
+             data.featured is bool &&
+             data.popular is bool &&
+             (!('lastVerifiedAt' in data) || isValidTimestamp(data.lastVerifiedAt)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCategory(data) {
+      return data.name is string && data.name.size() >= 1 && data.name.size() <= 60 &&
+             data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 60 &&
+             data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 1000 &&
+             data.active is bool;
+    }
+
+    function isValidCountry(data) {
+      return data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+             data.code is string && data.code.size() >= 2 && data.code.size() <= 10 &&
+             data.active is bool;
+    }
+
+    function isValidStreamSource(data) {
+      return data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+             data.attribution is string && data.attribution.size() <= 240 &&
+             data.licenseType is string && data.licenseType.size() >= 1 && data.licenseType.size() <= 60 &&
+             data.active is bool;
+    }
+
+    function isValidAppConfig(data) {
+      return data.enabled is bool &&
+             data.minSupportedVersion is int && data.minSupportedVersion >= 1 &&
+             data.allowHttpExceptions is bool &&
+             (!('noticeMessage' in data) || (data.noticeMessage is string && data.noticeMessage.size() <= 300));
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId == userId &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 500)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidFavorite(data, userId) {
+      return data.userId == userId &&
+             data.channelId is string && data.channelId.size() >= 1 && data.channelId.size() <= 128 &&
+             data.channelName is string && data.channelName.size() >= 1 && data.channelName.size() <= 100 &&
+             (!('logoUrl' in data) || (data.logoUrl is string && data.logoUrl.size() <= 500)) &&
+             data.country is string && data.country.size() >= 1 && data.country.size() <= 80 &&
+             data.language is string && data.language.size() >= 1 && data.language.size() <= 60 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+             data.streamUrl is string && data.streamUrl.size() >= 8 && data.streamUrl.size() <= 1000 &&
+             isValidFormat(data.streamFormat) &&
+             data.sourceName is string && data.sourceName.size() >= 1 && data.sourceName.size() <= 100 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidHistoryItem(data, userId) {
+      return data.userId == userId &&
+             data.channelId is string && data.channelId.size() >= 1 && data.channelId.size() <= 128 &&
+             data.channelName is string && data.channelName.size() >= 1 && data.channelName.size() <= 100 &&
+             (!('logoUrl' in data) || (data.logoUrl is string && data.logoUrl.size() <= 500)) &&
+             data.country is string && data.country.size() >= 1 && data.country.size() <= 80 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+             data.streamUrl is string && data.streamUrl.size() >= 8 && data.streamUrl.size() <= 1000 &&
+             isValidFormat(data.streamFormat) &&
+             isValidTimestamp(data.watchedAt) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidPreferences(data, userId) {
+      return data.userId == userId &&
+             data.themeMode in ['DARK', 'LIGHT', 'SYSTEM'] &&
+             data.languageCode in ['en', 'bn'] &&
+             data.autoPlay is bool &&
+             data.preferHttpsOnly is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidImportedChannel(data, userId) {
+      return data.userId == userId &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+             (!('logoUrl' in data) || (data.logoUrl is string && data.logoUrl.size() <= 500)) &&
+             data.country is string && data.country.size() >= 1 && data.country.size() <= 80 &&
+             data.language is string && data.language.size() >= 1 && data.language.size() <= 60 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+             data.streamUrl is string && data.streamUrl.size() >= 8 && data.streamUrl.size() <= 1000 &&
+             isValidFormat(data.streamFormat) &&
+             data.sourceName is string && data.sourceName.size() >= 1 && data.sourceName.size() <= 100 &&
+             (!('sourceAttribution' in data) || (data.sourceAttribution is string && data.sourceAttribution.size() <= 240)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // --- Admin Directory (Read-only own entry) ---
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && request.auth.uid == adminUid;
+      allow list, create, update, delete: if false;
+    }
+
+    // --- Public Catalog Collections (Authenticated Read, Admin-Only Write) ---
+    match /channels/{channelId} {
+      allow get: if isValidId(channelId) && isSignedIn() && existing().active == true;
+      allow list: if isSignedIn() && existing().active == true;
+
+      allow create: if isValidId(channelId) &&
+                       isAdmin() &&
+                       incoming().keys().hasAll(['name', 'country', 'language', 'category', 'streamUrl', 'streamFormat', 'sourceName', 'active', 'featured', 'popular', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['name', 'logoUrl', 'country', 'language', 'category', 'streamUrl', 'streamFormat', 'sourceName', 'sourceAttribution', 'active', 'featured', 'popular', 'lastVerifiedAt', 'createdAt', 'updatedAt']) &&
+                       isValidChannel(incoming());
+
+      allow update: if isValidId(channelId) &&
+                       isAdmin() &&
+                       isValidChannel(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'logoUrl', 'country', 'language', 'category', 'streamUrl', 'streamFormat', 'sourceName', 'sourceAttribution', 'active', 'featured', 'popular', 'lastVerifiedAt', 'updatedAt']);
+
+      allow delete: if isValidId(channelId) && isAdmin();
+    }
+
+    match /categories/{categoryId} {
+      allow get: if isValidId(categoryId) && isSignedIn() && existing().active == true;
+      allow list: if isSignedIn() && existing().active == true;
+
+      allow create: if isValidId(categoryId) &&
+                       isAdmin() &&
+                       incoming().keys().hasAll(['name', 'slug', 'sortOrder', 'active']) &&
+                       incoming().keys().hasOnly(['name', 'slug', 'sortOrder', 'active']) &&
+                       isValidCategory(incoming());
+
+      allow update: if isValidId(categoryId) &&
+                       isAdmin() &&
+                       isValidCategory(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'slug', 'sortOrder', 'active']);
+
+      allow delete: if isValidId(categoryId) && isAdmin();
+    }
+
+    match /countries/{countryId} {
+      allow get: if isValidId(countryId) && isSignedIn() && existing().active == true;
+      allow list: if isSignedIn() && existing().active == true;
+
+      allow create: if isValidId(countryId) &&
+                       isAdmin() &&
+                       incoming().keys().hasAll(['name', 'code', 'active']) &&
+                       incoming().keys().hasOnly(['name', 'code', 'active']) &&
+                       isValidCountry(incoming());
+
+      allow update: if isValidId(countryId) &&
+                       isAdmin() &&
+                       isValidCountry(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'code', 'active']);
+
+      allow delete: if isValidId(countryId) && isAdmin();
+    }
+
+    match /stream_sources/{sourceId} {
+      allow get: if isValidId(sourceId) && isSignedIn() && existing().active == true;
+      allow list: if isSignedIn() && existing().active == true;
+
+      allow create: if isValidId(sourceId) &&
+                       isAdmin() &&
+                       incoming().keys().hasAll(['name', 'attribution', 'licenseType', 'active']) &&
+                       incoming().keys().hasOnly(['name', 'attribution', 'licenseType', 'active']) &&
+                       isValidStreamSource(incoming());
+
+      allow update: if isValidId(sourceId) &&
+                       isAdmin() &&
+                       isValidStreamSource(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'attribution', 'licenseType', 'active']);
+
+      allow delete: if isValidId(sourceId) && isAdmin();
+    }
+
+    match /app_config/{configId} {
+      allow get: if isValidId(configId) && isSignedIn() && existing().enabled == true;
+      allow list: if isSignedIn() && existing().enabled == true;
+
+      allow create: if isValidId(configId) &&
+                       isAdmin() &&
+                       incoming().keys().hasAll(['enabled', 'minSupportedVersion', 'allowHttpExceptions']) &&
+                       incoming().keys().hasOnly(['enabled', 'minSupportedVersion', 'allowHttpExceptions', 'noticeMessage']) &&
+                       isValidAppConfig(incoming());
+
+      allow update: if isValidId(configId) &&
+                       isAdmin() &&
+                       isValidAppConfig(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['enabled', 'minSupportedVersion', 'allowHttpExceptions', 'noticeMessage']);
+
+      allow delete: if isValidId(configId) && isAdmin();
+    }
+
+    // --- User-Scoped Collections (Strict Owner Isolation) ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId) &&
+                       isOwner(userId) &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'photoUrl', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isValidId(userId) &&
+                       isOwner(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoUrl', 'updatedAt']);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      match /favorites/{channelId} {
+        allow get: if isValidId(channelId) && isOwner(userId);
+        allow list: if isOwner(userId);
+
+        allow create: if isValidId(channelId) &&
+                         isOwner(userId) &&
+                         incoming().keys().hasAll(['userId', 'channelId', 'channelName', 'country', 'language', 'category', 'streamUrl', 'streamFormat', 'sourceName', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'channelId', 'channelName', 'logoUrl', 'country', 'language', 'category', 'streamUrl', 'streamFormat', 'sourceName', 'createdAt', 'updatedAt']) &&
+                         isValidFavorite(incoming(), userId);
+
+        allow update: if isValidId(channelId) &&
+                         isOwner(userId) &&
+                         isValidFavorite(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['channelName', 'logoUrl', 'country', 'language', 'category', 'streamUrl', 'streamFormat', 'sourceName', 'updatedAt']);
+
+        allow delete: if isValidId(channelId) && isOwner(userId);
+      }
+
+      match /history/{historyId} {
+        allow get: if isValidId(historyId) && isOwner(userId);
+        allow list: if isOwner(userId);
+
+        allow create: if isValidId(historyId) &&
+                         isOwner(userId) &&
+                         incoming().keys().hasAll(['userId', 'channelId', 'channelName', 'country', 'category', 'streamUrl', 'streamFormat', 'watchedAt', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'channelId', 'channelName', 'logoUrl', 'country', 'category', 'streamUrl', 'streamFormat', 'watchedAt', 'createdAt', 'updatedAt']) &&
+                         isValidHistoryItem(incoming(), userId);
+
+        allow update: if isValidId(historyId) &&
+                         isOwner(userId) &&
+                         isValidHistoryItem(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['channelName', 'logoUrl', 'country', 'category', 'streamUrl', 'streamFormat', 'watchedAt', 'updatedAt']);
+
+        allow delete: if isValidId(historyId) && isOwner(userId);
+      }
+
+      match /preferences/{prefId} {
+        allow get: if isValidId(prefId) && isOwner(userId);
+        allow list: if isOwner(userId);
+
+        allow create: if isValidId(prefId) &&
+                         isOwner(userId) &&
+                         incoming().keys().hasAll(['userId', 'themeMode', 'languageCode', 'autoPlay', 'preferHttpsOnly', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'themeMode', 'languageCode', 'autoPlay', 'preferHttpsOnly', 'createdAt', 'updatedAt']) &&
+                         isValidPreferences(incoming(), userId);
+
+        allow update: if isValidId(prefId) &&
+                         isOwner(userId) &&
+                         isValidPreferences(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['themeMode', 'languageCode', 'autoPlay', 'preferHttpsOnly', 'updatedAt']);
+
+        allow delete: if isValidId(prefId) && isOwner(userId);
+      }
+
+      match /imported_channels/{channelId} {
+        allow get: if isValidId(channelId) && isOwner(userId);
+        allow list: if isOwner(userId);
+
+        allow create: if isValidId(channelId) &&
+                         isOwner(userId) &&
+                         incoming().keys().hasAll(['userId', 'name', 'country', 'language', 'category', 'streamUrl', 'streamFormat', 'sourceName', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'name', 'logoUrl', 'country', 'language', 'category', 'streamUrl', 'streamFormat', 'sourceName', 'sourceAttribution', 'createdAt', 'updatedAt']) &&
+                         isValidImportedChannel(incoming(), userId);
+
+        allow update: if isValidId(channelId) &&
+                         isOwner(userId) &&
+                         isValidImportedChannel(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['name', 'logoUrl', 'country', 'language', 'category', 'streamUrl', 'streamFormat', 'sourceName', 'sourceAttribution', 'updatedAt']);
+
+        allow delete: if isValidId(channelId) && isOwner(userId);
+      }
+    }
+  }
+}

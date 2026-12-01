@@ -1,0 +1,6 @@
+{
+  "name": "NOVA TV",
+  "description": "Universal Live TV streaming platform with Media3 ExoPlayer, M3U playlist support, and Cloud Firestore synchronization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

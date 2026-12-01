@@ -1,0 +1,203 @@
+{
+  "entities": {
+    "Channel": {
+      "title": "Channel",
+      "description": "Authorized free-to-watch live TV channel in the public NOVA TV directory.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Display name of the TV channel" },
+        "logoUrl": { "type": "string", "description": "HTTPS URL to channel logo image" },
+        "country": { "type": "string", "description": "Country of broadcast" },
+        "language": { "type": "string", "description": "Primary broadcast language" },
+        "category": { "type": "string", "description": "Channel category slug or name" },
+        "streamUrl": { "type": "string", "description": "HTTPS stream URL" },
+        "streamFormat": { "type": "string", "enum": ["HLS", "DASH", "MP4", "MPEG_TS", "UNKNOWN"] },
+        "sourceName": { "type": "string", "description": "Authorized stream source name" },
+        "sourceAttribution": { "type": "string", "description": "Attribution or license notice" },
+        "active": { "type": "boolean", "description": "Whether the channel is active" },
+        "featured": { "type": "boolean", "description": "Whether the channel is featured" },
+        "popular": { "type": "boolean", "description": "Whether the channel is marked popular" },
+        "lastVerifiedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last verification" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["name", "country", "language", "category", "streamUrl", "streamFormat", "sourceName", "active", "featured", "popular", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Broadcast category metadata.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name", "slug", "sortOrder", "active"]
+    },
+    "Country": {
+      "title": "Country",
+      "description": "Country metadata for channel browsing.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name", "code", "active"]
+    },
+    "StreamSource": {
+      "title": "StreamSource",
+      "description": "Authorized public stream provider registry entry.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "attribution": { "type": "string" },
+        "licenseType": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name", "attribution", "licenseType", "active"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Remote configuration document for NOVA TV.",
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "minSupportedVersion": { "type": "integer" },
+        "allowHttpExceptions": { "type": "boolean" },
+        "noticeMessage": { "type": "string" }
+      },
+      "required": ["enabled", "minSupportedVersion", "allowHttpExceptions"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserFavorite": {
+      "title": "UserFavorite",
+      "description": "User favorite channel record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "channelId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "country": { "type": "string" },
+        "language": { "type": "string" },
+        "category": { "type": "string" },
+        "streamUrl": { "type": "string" },
+        "streamFormat": { "type": "string" },
+        "sourceName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "channelId", "channelName", "country", "language", "category", "streamUrl", "streamFormat", "sourceName", "createdAt", "updatedAt"]
+    },
+    "WatchHistoryItem": {
+      "title": "WatchHistoryItem",
+      "description": "User recently watched channel record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "channelId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "country": { "type": "string" },
+        "category": { "type": "string" },
+        "streamUrl": { "type": "string" },
+        "streamFormat": { "type": "string" },
+        "watchedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "channelId", "channelName", "country", "category", "streamUrl", "streamFormat", "watchedAt", "createdAt", "updatedAt"]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "User synchronized app preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "themeMode": { "type": "string", "enum": ["DARK", "LIGHT", "SYSTEM"] },
+        "languageCode": { "type": "string", "enum": ["en", "bn"] },
+        "autoPlay": { "type": "boolean" },
+        "preferHttpsOnly": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "themeMode", "languageCode", "autoPlay", "preferHttpsOnly", "createdAt", "updatedAt"]
+    },
+    "ImportedChannel": {
+      "title": "ImportedChannel",
+      "description": "User-imported M3U/M3U8 channel synced to their private collection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "country": { "type": "string" },
+        "language": { "type": "string" },
+        "category": { "type": "string" },
+        "streamUrl": { "type": "string" },
+        "streamFormat": { "type": "string", "enum": ["HLS", "DASH", "MP4", "MPEG_TS", "UNKNOWN"] },
+        "sourceName": { "type": "string" },
+        "sourceAttribution": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "country", "language", "category", "streamUrl", "streamFormat", "sourceName", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/Channel" },
+      "description": "Authorized public live TV channels"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Channel categories"
+    },
+    "/countries/{countryId}": {
+      "schema": { "$ref": "#/entities/Country" },
+      "description": "Supported broadcast countries"
+    },
+    "/stream_sources/{sourceId}": {
+      "schema": { "$ref": "#/entities/StreamSource" },
+      "description": "Verified public stream providers"
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Remote configuration settings"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profiles"
+    },
+    "/users/{userId}/favorites/{channelId}": {
+      "schema": { "$ref": "#/entities/UserFavorite" },
+      "description": "User favorite channels"
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/WatchHistoryItem" },
+      "description": "User recently watched channels"
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "User theme and language preferences"
+    },
+    "/users/{userId}/imported_channels/{channelId}": {
+      "schema": { "$ref": "#/entities/ImportedChannel" },
+      "description": "User-imported M3U/M3U8 channels"
+    }
+  }
+}
